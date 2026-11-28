@@ -13,10 +13,18 @@ app = Flask(__name__)
 
 # Konfigurasi Keamanan dan Database
 app.secret_key = "kunci_rahasia_bintan_123"
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///destinasi_bintan.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-app.config['UPLOAD_FOLDER'] = os.path.join('static', 'uploads')
+# Deteksi environment Vercel (Read-Only Filesystem) vs Lokal
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+
+if IS_VERCEL:
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/destinasi_bintan.db'
+    app.config['UPLOAD_FOLDER'] = os.path.join('/tmp', 'uploads')
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///destinasi_bintan.db'
+    app.config['UPLOAD_FOLDER'] = os.path.join('static', 'uploads')
+
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 db = SQLAlchemy(app)
@@ -163,12 +171,16 @@ def dapatkan_keramaian_live(nama_tempat, lat, lng):
 # ==========================================
 @app.route('/')
 def home():
-    """Halaman Peta (Home) Utama. Akses mutlak membutuhkan Auth Session yang aktif"""
-    if 'user_id' not in session:
-        return redirect(url_for('login_page'))
-    user_aktif = User.query.get(session['user_id'])
-    status_admin = (user_aktif.role == 'admin')
-    return render_template('index.html', nama_user=user_aktif.nama, is_admin=status_admin)
+    """Halaman Peta (Home) Utama. Langsung dapat diakses tanpa wajib login"""
+    if 'user_id' in session:
+        user_aktif = db.session.get(User, session['user_id'])
+        if user_aktif:
+            return render_template(
+                'index.html',
+                nama_user=user_aktif.nama,
+                is_admin=(user_aktif.role == 'admin')
+            )
+    return render_template('index.html', nama_user="Pengunjung", is_admin=False)
 
 @app.route('/login')
 def login_page():
@@ -179,9 +191,9 @@ def login_page():
 
 @app.route('/logout')
 def logout():
-    """Mencabut identitas variabel 'user_id' dari Session Global, Memaksa perpisahan/logout"""
+    """Mencabut identitas variabel 'user_id' dari Session Global dan kembali ke beranda"""
     session.pop('user_id', None)
-    return redirect(url_for('login_page'))
+    return redirect(url_for('home'))
 
 @app.route('/api/auth/register', methods=['POST'])
 def register_user():
@@ -274,7 +286,7 @@ def get_itinerary():
 def remove_from_itinerary(id):
     """Menghapus Data Rekam yang tercatat di Rencana secara eksklusid. Verifikasi item mencegah user hapus id-list milik orang lain"""
     if 'user_id' not in session: return jsonify({"status": "error"}), 401
-    item = Itinerary.query.get(id)
+    item = db.session.get(Itinerary, id)
     if item and item.user_id == session['user_id']:
         db.session.delete(item)
         db.session.commit()
@@ -289,8 +301,8 @@ def remove_from_itinerary(id):
 def admin_page():
     """Gatekeeper Layar Dasbor Admin (Middleware Validasi Otentikal). Memblokir user yang role-nya hanya 'user' biasa"""
     if 'user_id' not in session: return redirect(url_for('login_page'))
-    user_aktif = User.query.get(session['user_id'])
-    if user_aktif.role != 'admin': return redirect(url_for('home'))
+    user_aktif = db.session.get(User, session['user_id'])
+    if not user_aktif or user_aktif.role != 'admin': return redirect(url_for('home'))
     semua_destinasi = Destinasi.query.order_by(Destinasi.nama).all()
     semua_event = Event.query.order_by(Event.tanggal_mulai.asc(), Event.waktu_mulai.asc()).all()
     return render_template(
@@ -303,10 +315,9 @@ def admin_page():
 @app.route('/api/admin/tambah', methods=['POST'])
 def tambah_destinasi():
     """Endpoint pembuat objek wisata. Melayani tipe requests.form (Multipart/Data) guna mendukung secure Upload File dari OS"""
-    if 'user_id' not in session or User.query.get(session['user_id']).role != 'admin': 
+    if not _admin_aktif(): 
         return jsonify({"status": "error", "pesan": "Akses ditolak!"}), 403
     
-    # Menggunakan request.form karena kita mengirim FormData, bukan JSON
     try:
         nama = request.form.get('nama')
         lat = float(request.form.get('lat'))
@@ -316,19 +327,16 @@ def tambah_destinasi():
         gambar_url = request.form.get('gambar_url')
         deskripsi = request.form.get('deskripsi')
         
-        # LOGIKA GAMBAR: Cek apakah ada file yang diunggah
         gambar_final = ""
         file_gambar = request.files.get('gambar_file')
         
         if file_gambar and file_gambar.filename != '':
-            # Jika admin mengunggah file dari laptop
             filename = secure_filename(file_gambar.filename)
-            unik_filename = f"{int(time.time())}_{filename}" # Biar nama file tidak bentrok
+            unik_filename = f"{int(time.time())}_{filename}"
             filepath = os.path.join(app.config['UPLOAD_FOLDER'], unik_filename)
             file_gambar.save(filepath)
-            gambar_final = f"/static/uploads/{unik_filename}" # Path lokal disimpan ke DB
+            gambar_final = f"/static/uploads/{unik_filename}"
         elif gambar_url and gambar_url.strip() != "":
-            # Jika admin hanya memasukkan URL internet
             gambar_final = gambar_url
 
         destinasi_baru = Destinasi(
@@ -345,11 +353,11 @@ def tambah_destinasi():
 @app.route('/api/admin/edit/<dest_id>', methods=['PUT'])
 def edit_destinasi(dest_id):
     """Mengupdate Entity Destinasi. Menangani mutasi file baru (penggantian gambar foto wisata) dan/atau perubahan data teks biasa"""
-    if 'user_id' not in session or User.query.get(session['user_id']).role != 'admin': 
+    if not _admin_aktif(): 
         return jsonify({"status": "error", "pesan": "Akses ditolak!"}), 403
         
     try:
-        destinasi = Destinasi.query.get(dest_id)
+        destinasi = db.session.get(Destinasi, dest_id)
         if not destinasi: return jsonify({"status": "error", "pesan": "Destinasi tidak ditemukan!"}), 404
             
         destinasi.nama = request.form.get('nama')
@@ -362,7 +370,6 @@ def edit_destinasi(dest_id):
         gambar_url = request.form.get('gambar_url')
         file_gambar = request.files.get('gambar_file')
         
-        # Cek apakah saat edit admin mengunggah file baru
         if file_gambar and file_gambar.filename != '':
             filename = secure_filename(file_gambar.filename)
             unik_filename = f"{int(time.time())}_{filename}"
@@ -370,7 +377,6 @@ def edit_destinasi(dest_id):
             file_gambar.save(filepath)
             destinasi.gambar = f"/static/uploads/{unik_filename}"
         else:
-            # Jika tidak unggah file, gunakan URL yang ada di kolom input
             destinasi.gambar = gambar_url
         
         db.session.commit()
@@ -381,12 +387,10 @@ def edit_destinasi(dest_id):
 @app.route('/api/admin/hapus/<dest_id>', methods=['DELETE'])
 def hapus_destinasi(dest_id):
     """Perilaku DROP/Penghancuran Data Destinasi. Memilih taktik Cascade sederhana untuk menyapu bersih Itinerary terkait di ranah seluruh User"""
-    if 'user_id' not in session: return jsonify({"status": "error"}), 403
-    if User.query.get(session['user_id']).role != 'admin': return jsonify({"status": "error"}), 403
+    if not _admin_aktif(): return jsonify({"status": "error"}), 403
         
-    destinasi = Destinasi.query.get(dest_id)
+    destinasi = db.session.get(Destinasi, dest_id)
     if destinasi:
-        # Hapus juga dari semua Itinerary jika ada pengguna yang merencanakan ke sini
         Itinerary.query.filter_by(destinasi_id=dest_id).delete()
         db.session.delete(destinasi)
         db.session.commit()
