@@ -13,6 +13,11 @@ const TRIAL_3D_CENTER = [104.0965, 1.1879]; // fokus demo: Kecamatan Nongsa, Bat
 const TRIAL_GEOJSON_SOURCE_ID = "trial-bintan-geojson-3d-source";
 const TRIAL_GEOJSON_DATA_URL = "/static/data/nongsa-demo-3d-destinations.geojson";
 const TRIAL_GLB_NORMALIZE_MODEL = true; // true agar model demo/model eksternal otomatis terlihat
+const dracoLoader = new THREE.DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+
+const loader = new THREE.GLTFLoader();
+loader.setDRACOLoader(dracoLoader);
 
 const NONGSA_TRIAL_CATEGORIES = {
   hotel: {
