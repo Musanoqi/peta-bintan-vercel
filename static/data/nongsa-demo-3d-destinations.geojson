@@ -1,0 +1,338 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Hotel Nongsa 1",
+        "category": "hotel",
+        "height": 70,
+        "base": 0,
+        "color": "#f59e0b"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.09275000000001,
+              1.1895
+            ],
+            [
+              104.09405,
+              1.1895
+            ],
+            [
+              104.09405,
+              1.1905
+            ],
+            [
+              104.09275000000001,
+              1.1905
+            ],
+            [
+              104.09275000000001,
+              1.1895
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Hotel Nongsa 2",
+        "category": "hotel",
+        "height": 48,
+        "base": 0,
+        "color": "#fbbf24"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.0946,
+              1.19065
+            ],
+            [
+              104.0956,
+              1.19065
+            ],
+            [
+              104.0956,
+              1.19175
+            ],
+            [
+              104.0946,
+              1.19175
+            ],
+            [
+              104.0946,
+              1.19065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Hotel Nongsa 3",
+        "category": "hotel",
+        "height": 38,
+        "base": 0,
+        "color": "#d97706"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.09155,
+              1.1883000000000001
+            ],
+            [
+              104.09245,
+              1.1883000000000001
+            ],
+            [
+              104.09245,
+              1.1891
+            ],
+            [
+              104.09155,
+              1.1891
+            ],
+            [
+              104.09155,
+              1.1883000000000001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Rumah Sakit Nongsa 1",
+        "category": "rumah_sakit",
+        "height": 46,
+        "base": 0,
+        "color": "#e11d48"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.1026,
+              1.1841000000000002
+            ],
+            [
+              104.1038,
+              1.1841000000000002
+            ],
+            [
+              104.1038,
+              1.1851
+            ],
+            [
+              104.1026,
+              1.1851
+            ],
+            [
+              104.1026,
+              1.1841000000000002
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Rumah Sakit Nongsa 2",
+        "category": "rumah_sakit",
+        "height": 34,
+        "base": 0,
+        "color": "#fb7185"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.10435,
+              1.18485
+            ],
+            [
+              104.10525,
+              1.18485
+            ],
+            [
+              104.10525,
+              1.18595
+            ],
+            [
+              104.10435,
+              1.18595
+            ],
+            [
+              104.10435,
+              1.18485
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Rumah Sakit Nongsa 3",
+        "category": "rumah_sakit",
+        "height": 30,
+        "base": 0,
+        "color": "#be123c"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.1016,
+              1.1831
+            ],
+            [
+              104.1024,
+              1.1831
+            ],
+            [
+              104.1024,
+              1.1839
+            ],
+            [
+              104.1016,
+              1.1839
+            ],
+            [
+              104.1016,
+              1.1831
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Restoran Nongsa 1",
+        "category": "restoran",
+        "height": 32,
+        "base": 0,
+        "color": "#10b981"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.0859,
+              1.19665
+            ],
+            [
+              104.0869,
+              1.19665
+            ],
+            [
+              104.0869,
+              1.1975500000000001
+            ],
+            [
+              104.0859,
+              1.1975500000000001
+            ],
+            [
+              104.0859,
+              1.19665
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Restoran Nongsa 2",
+        "category": "restoran",
+        "height": 28,
+        "base": 0,
+        "color": "#34d399"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.0874,
+              1.1979
+            ],
+            [
+              104.0882,
+              1.1979
+            ],
+            [
+              104.0882,
+              1.1986999999999999
+            ],
+            [
+              104.0874,
+              1.1986999999999999
+            ],
+            [
+              104.0874,
+              1.1979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Restoran Nongsa 3",
+        "category": "restoran",
+        "height": 24,
+        "base": 0,
+        "color": "#059669"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.08485,
+              1.19545
+            ],
+            [
+              104.08575,
+              1.19545
+            ],
+            [
+              104.08575,
+              1.19615
+            ],
+            [
+              104.08485,
+              1.19615
+            ],
+            [
+              104.08485,
+              1.19545
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

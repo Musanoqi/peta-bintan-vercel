@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasbor Admin - Peta Bintan</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/854/854878.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body { font-family: "Inter", sans-serif; }
+    .admin-tab-active { background: #0f766e; color: white; box-shadow: 0 8px 18px rgba(15, 118, 110, .18); }
+    .admin-tab-inactive { background: white; color: #64748b; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <nav class="sticky top-0 z-50 border-b border-teal-800/20 bg-[#0f766e] text-white shadow-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+          <i class="fa-solid fa-shield-halved text-teal-100"></i>
+        </span>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[.2em] text-teal-100">Peta Bintan</p>
+          <h1 class="text-lg font-extrabold leading-tight">Dasbor Admin</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <span class="hidden text-sm font-semibold text-teal-50 sm:block">Halo, {{ nama_user }}</span>
+        <a href="/" class="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm font-bold transition hover:bg-white/20 sm:px-4">
+          <i class="fa-solid fa-map"></i><span class="hidden sm:inline">Lihat Peta</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+    <section class="mb-7 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="tab-destinasi" type="button" class="admin-tab-active rounded-xl px-4 py-3 text-sm font-extrabold transition">
+          <i class="fa-solid fa-map-location-dot mr-2"></i>Kelola Destinasi
+        </button>
+        <button id="tab-event" type="button" class="admin-tab-inactive rounded-xl px-4 py-3 text-sm font-extrabold transition hover:bg-slate-50">
+          <i class="fa-solid fa-calendar-days mr-2"></i>Kelola Event
+        </button>
+      </div>
+    </section>
+
+    <!-- PANEL DESTINASI -->
+    <section id="panel-destinasi" class="admin-panel">
+      <div class="grid gap-7 lg:grid-cols-[360px_minmax(0,1fr)]">
+        <div id="form-destinasi-container" class="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+          <div class="mb-5">
+            <h2 id="dest-form-title" class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-plus-circle mr-2 text-sky-600"></i>Tambah Destinasi</h2>
+            <p id="dest-form-subtitle" class="mt-1 text-xs leading-relaxed text-slate-500">Isi informasi tempat agar langsung tersedia pada peta.</p>
+          </div>
+          <div id="dest-alert" class="mb-4 hidden rounded-xl border p-3 text-center text-sm font-semibold"></div>
+          <form id="form-destinasi" class="space-y-4">
+            <input type="hidden" id="dest-id" />
+            <div>
+              <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Nama Tempat</label>
+              <input id="dest-nama" required type="text" placeholder="Contoh: Pantai Lagoi" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-100" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Latitude</label>
+                <input id="dest-lat" required type="number" step="any" placeholder="1.1822" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Longitude</label>
+                <input id="dest-lng" required type="number" step="any" placeholder="104.3512" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Harga Tiket (Rp)</label>
+              <input id="dest-harga" required type="number" min="0" placeholder="0 jika gratis" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Kategori</label>
+              <select id="dest-kategori" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100">
+                <option value="pantai">Pantai</option><option value="alam">Alam</option><option value="budaya">Budaya</option><option value="kuliner">Kuliner</option>
+                <option value="hotel">Hotel</option><option value="restaurant">Restaurant</option><option value="desa_wisata">Desa Wisata</option>
+                <option value="spa">Spa</option><option value="massage">Massage</option><option value="sport">Sport</option><option value="shopping">Shopping</option><option value="eco_park">Eco Park</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Deskripsi</label>
+              <textarea id="dest-deskripsi" rows="3" placeholder="Deskripsi singkat tempat..." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"></textarea>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">URL Gambar</label>
+              <input id="dest-gambar" type="text" placeholder="https://... atau /static/uploads/..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+              <div class="my-2 flex items-center gap-2 text-[10px] font-bold text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>ATAU UNGGAH<span class="h-px flex-1 bg-slate-200"></span></div>
+              <input id="dest-file" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:font-bold file:text-teal-700 hover:file:bg-teal-100" />
+            </div>
+            <button id="dest-submit" type="submit" class="w-full rounded-xl bg-[#0f766e] py-3 text-sm font-extrabold text-white shadow-md shadow-teal-700/20 transition hover:bg-teal-700"><i class="fa-solid fa-floppy-disk mr-2"></i>Simpan Destinasi</button>
+            <button id="dest-cancel" type="button" class="hidden w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Batalkan Edit</button>
+          </form>
+        </div>
+
+        <div class="min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div><h2 class="text-lg font-extrabold text-slate-900">Daftar Destinasi</h2><p class="text-xs text-slate-500"><span id="dest-count">{{ destinasi|length }}</span> tempat tersimpan</p></div>
+            <div class="relative w-full sm:w-72"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="dest-search" type="text" placeholder="Cari destinasi..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" /></div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[720px] text-left text-sm">
+              <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500"><tr><th class="px-5 py-3">Destinasi</th><th class="px-5 py-3">Kategori</th><th class="px-5 py-3">Harga</th><th class="px-5 py-3">Koordinat</th><th class="px-5 py-3 text-center">Aksi</th></tr></thead>
+              <tbody id="dest-table" class="divide-y divide-slate-100">
+                {% for dest in destinasi %}
+                <tr class="dest-row transition hover:bg-slate-50" data-name="{{ dest.nama|lower }}">
+                  <td class="px-5 py-4"><div class="flex items-center gap-3"><div class="h-11 w-14 overflow-hidden rounded-lg bg-slate-100">{% if dest.gambar %}<img src="{{ dest.gambar }}" alt="" class="h-full w-full object-cover" />{% else %}<div class="flex h-full items-center justify-center text-slate-300"><i class="fa-regular fa-image"></i></div>{% endif %}</div><div><p class="font-bold text-slate-800">{{ dest.nama }}</p><p class="max-w-[240px] truncate text-xs text-slate-400">{{ dest.deskripsi or 'Belum ada deskripsi' }}</p></div></div></td>
+                  <td class="px-5 py-4"><span class="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold capitalize text-sky-700">{{ dest.kategori|replace('_',' ') }}</span></td>
+                  <td class="px-5 py-4 font-semibold text-slate-600">Rp {{ "{:,.0f}".format(dest.harga).replace(',', '.') }}</td>
+                  <td class="px-5 py-4 text-xs text-slate-500">{{ dest.lat }}, {{ dest.lng }}</td>
+                  <td class="px-5 py-4 text-center"><button type="button" class="btn-edit-dest mr-1 rounded-lg bg-amber-50 p-2 text-amber-600 hover:bg-amber-100" data-dest='{{ dest.to_dict()|tojson }}' title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button type="button" class="btn-delete-dest rounded-lg bg-rose-50 p-2 text-rose-600 hover:bg-rose-100" data-id="{{ dest.id }}" data-name="{{ dest.nama }}" title="Hapus"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <div id="dest-empty" class="hidden px-5 py-12 text-center text-sm text-slate-500"><i class="fa-regular fa-face-frown mb-3 block text-3xl text-slate-300"></i>Tidak ada destinasi yang cocok.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL EVENT -->
+    <section id="panel-event" class="admin-panel hidden">
+      <div class="grid gap-7 lg:grid-cols-[390px_minmax(0,1fr)]">
+        <div id="form-event-container" class="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+          <div class="mb-5">
+            <h2 id="event-form-title" class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-calendar-plus mr-2 text-violet-600"></i>Tambah Event</h2>
+            <p id="event-form-subtitle" class="mt-1 text-xs leading-relaxed text-slate-500">Event berstatus Terbit akan tampil pada Kalender Event pengguna.</p>
+          </div>
+          <div id="event-alert" class="mb-4 hidden rounded-xl border p-3 text-center text-sm font-semibold"></div>
+          <form id="form-event" class="space-y-4">
+            <input id="event-id" type="hidden" />
+            <div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Judul Event</label><input id="event-judul" required type="text" placeholder="Contoh: Festival Budaya Bintan" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Tanggal Mulai</label><input id="event-tanggal-mulai" required type="date" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Tanggal Selesai</label><input id="event-tanggal-selesai" type="date" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Waktu Mulai</label><input id="event-waktu-mulai" type="time" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Waktu Selesai</label><input id="event-waktu-selesai" type="time" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div></div>
+            <div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Lokasi</label><input id="event-lokasi" required type="text" placeholder="Contoh: Lagoi Bay" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Latitude <span class="normal-case text-slate-400">(opsional)</span></label><input id="event-lat" type="number" step="any" placeholder="1.1000" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Longitude <span class="normal-case text-slate-400">(opsional)</span></label><input id="event-lng" type="number" step="any" placeholder="104.5000" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Kategori</label><select id="event-kategori" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"><option>Festival</option><option>Budaya</option><option>Olahraga</option><option>Pariwisata</option><option>Pameran</option><option>Kuliner</option><option>Hari Penting</option><option>Lainnya</option></select></div><div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Status</label><select id="event-status" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"><option value="published">Terbit</option><option value="draft">Draf</option></select></div></div>
+            <div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Deskripsi</label><textarea id="event-deskripsi" rows="4" placeholder="Jelaskan kegiatan, ketentuan, atau informasi penting..." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"></textarea></div>
+            <div><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">Link Informasi <span class="normal-case text-slate-400">(opsional)</span></label><input id="event-link" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3"><label class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-600">URL Gambar</label><input id="event-gambar" type="text" placeholder="https://... atau /static/uploads/..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /><div class="my-2 flex items-center gap-2 text-[10px] font-bold text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>ATAU UNGGAH<span class="h-px flex-1 bg-slate-200"></span></div><input id="event-file" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-50 file:px-3 file:py-2 file:font-bold file:text-violet-700 hover:file:bg-violet-100" /></div>
+            <button id="event-submit" type="submit" class="w-full rounded-xl bg-violet-600 py-3 text-sm font-extrabold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700"><i class="fa-solid fa-calendar-check mr-2"></i>Simpan Event</button>
+            <button id="event-cancel" type="button" class="hidden w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Batalkan Edit</button>
+          </form>
+        </div>
+
+        <div class="min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between"><div><h2 class="text-lg font-extrabold text-slate-900">Kalender Event</h2><p class="text-xs text-slate-500"><span id="event-count">{{ events|length }}</span> event tersimpan</p></div><div class="relative w-full sm:w-72"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="event-search" type="text" placeholder="Cari judul/lokasi..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></div></div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[780px] text-left text-sm"><thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500"><tr><th class="px-5 py-3">Event</th><th class="px-5 py-3">Tanggal & Waktu</th><th class="px-5 py-3">Lokasi</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-center">Aksi</th></tr></thead>
+              <tbody id="event-table" class="divide-y divide-slate-100">
+                {% for event in events %}
+                <tr class="event-row transition hover:bg-slate-50" data-search="{{ (event.judul ~ ' ' ~ event.lokasi)|lower }}">
+                  <td class="px-5 py-4"><div class="flex items-center gap-3"><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><i class="fa-solid fa-calendar-day"></i></div><div><p class="font-bold text-slate-800">{{ event.judul }}</p><p class="text-xs font-semibold text-violet-600">{{ event.kategori or 'Lainnya' }}</p></div></div></td>
+                  <td class="px-5 py-4"><p class="font-semibold text-slate-700">{{ event.tanggal_mulai.strftime('%d/%m/%Y') }}{% if event.tanggal_selesai %} – {{ event.tanggal_selesai.strftime('%d/%m/%Y') }}{% endif %}</p><p class="text-xs text-slate-400">{% if event.waktu_mulai %}{{ event.waktu_mulai.strftime('%H:%M') }}{% if event.waktu_selesai %} – {{ event.waktu_selesai.strftime('%H:%M') }}{% endif %}{% else %}Waktu belum ditentukan{% endif %}</p></td>
+                  <td class="px-5 py-4"><p class="font-semibold text-slate-600">{{ event.lokasi }}</p>{% if event.lat is not none and event.lng is not none %}<p class="text-[11px] text-slate-400">{{ event.lat }}, {{ event.lng }}</p>{% endif %}</td>
+                  <td class="px-5 py-4">{% if event.status == 'published' %}<span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">Terbit</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500">Draf</span>{% endif %}</td>
+                  <td class="px-5 py-4 text-center"><button type="button" class="btn-edit-event mr-1 rounded-lg bg-amber-50 p-2 text-amber-600 hover:bg-amber-100" data-event='{{ event.to_dict()|tojson }}' title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button type="button" class="btn-delete-event rounded-lg bg-rose-50 p-2 text-rose-600 hover:bg-rose-100" data-id="{{ event.id }}" data-name="{{ event.judul }}" title="Hapus"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <div id="event-empty" class="{% if events|length > 0 %}hidden {% endif %}px-5 py-12 text-center text-sm text-slate-500"><i class="fa-regular fa-calendar-xmark mb-3 block text-3xl text-slate-300"></i>Belum ada event atau tidak ada hasil pencarian.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function setTab(active) {
+      const destActive = active === "destinasi";
+      $("panel-destinasi").classList.toggle("hidden", !destActive);
+      $("panel-event").classList.toggle("hidden", destActive);
+      [["tab-destinasi", destActive], ["tab-event", !destActive]].forEach(([id, isActive]) => {
+        $(id).classList.toggle("admin-tab-active", isActive);
+        $(id).classList.toggle("admin-tab-inactive", !isActive);
+      });
+    }
+    $("tab-destinasi").addEventListener("click", () => setTab("destinasi"));
+    $("tab-event").addEventListener("click", () => setTab("event"));
+
+    function showAlert(id, message, success = true) {
+      const el = $(id);
+      el.className = `mb-4 rounded-xl border p-3 text-center text-sm font-semibold ${success ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-rose-200 bg-rose-50 text-rose-700"}`;
+      el.textContent = message;
+    }
+
+    function bindSearch(inputId, rowSelector, countId, emptyId, dataKey) {
+      $(inputId).addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        let visible = 0;
+        document.querySelectorAll(rowSelector).forEach((row) => {
+          const haystack = (row.dataset[dataKey] || "").toLowerCase();
+          const show = haystack.includes(query);
+          row.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        $(countId).textContent = visible;
+        $(emptyId).classList.toggle("hidden", visible > 0);
+      });
+    }
+    bindSearch("dest-search", ".dest-row", "dest-count", "dest-empty", "name");
+    bindSearch("event-search", ".event-row", "event-count", "event-empty", "search");
+
+    let editingDestId = null;
+    function resetDestForm() {
+      editingDestId = null;
+      $("form-destinasi").reset();
+      $("dest-id").value = "";
+      $("dest-form-title").innerHTML = '<i class="fa-solid fa-plus-circle mr-2 text-sky-600"></i>Tambah Destinasi';
+      $("dest-form-subtitle").textContent = "Isi informasi tempat agar langsung tersedia pada peta.";
+      $("dest-submit").innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i>Simpan Destinasi';
+      $("dest-submit").className = "w-full rounded-xl bg-[#0f766e] py-3 text-sm font-extrabold text-white shadow-md shadow-teal-700/20 transition hover:bg-teal-700";
+      $("dest-cancel").classList.add("hidden");
+      $("dest-alert").classList.add("hidden");
+      $("form-destinasi-container").classList.remove("ring-2", "ring-amber-300");
+    }
+    $("dest-cancel").addEventListener("click", resetDestForm);
+    document.querySelectorAll(".btn-edit-dest").forEach((btn) => btn.addEventListener("click", () => {
+      const d = JSON.parse(btn.dataset.dest);
+      editingDestId = d.id;
+      $("dest-id").value = d.id; $("dest-nama").value = d.nama || ""; $("dest-lat").value = d.lat ?? ""; $("dest-lng").value = d.lng ?? ""; $("dest-harga").value = d.harga ?? 0; $("dest-kategori").value = d.kategori || "pantai"; $("dest-deskripsi").value = d.deskripsi || ""; $("dest-gambar").value = d.gambar || "";
+      $("dest-form-title").innerHTML = '<i class="fa-solid fa-pen-to-square mr-2 text-amber-500"></i>Edit Destinasi';
+      $("dest-form-subtitle").textContent = "Perbarui informasi destinasi yang dipilih.";
+      $("dest-submit").innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-2"></i>Perbarui Destinasi';
+      $("dest-submit").className = "w-full rounded-xl bg-amber-500 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-amber-600";
+      $("dest-cancel").classList.remove("hidden"); $("form-destinasi-container").classList.add("ring-2", "ring-amber-300");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+
+    $("form-destinasi").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("dest-submit"), original = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Menyimpan...';
+      const fd = new FormData();
+      fd.append("nama", $("dest-nama").value); fd.append("lat", $("dest-lat").value); fd.append("lng", $("dest-lng").value); fd.append("harga", $("dest-harga").value); fd.append("kategori", $("dest-kategori").value); fd.append("deskripsi", $("dest-deskripsi").value); fd.append("gambar_url", $("dest-gambar").value);
+      if ($("dest-file").files[0]) fd.append("gambar_file", $("dest-file").files[0]);
+      try {
+        const response = await fetch(editingDestId ? `/api/admin/edit/${editingDestId}` : "/api/admin/tambah", { method: editingDestId ? "PUT" : "POST", body: fd });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.pesan || "Gagal menyimpan destinasi.");
+        showAlert("dest-alert", result.pesan, true); setTimeout(() => location.reload(), 800);
+      } catch (error) { showAlert("dest-alert", error.message, false); btn.disabled = false; btn.innerHTML = original; }
+    });
+
+    document.querySelectorAll(".btn-delete-dest").forEach((btn) => btn.addEventListener("click", async () => {
+      if (!confirm(`Hapus destinasi "${btn.dataset.name}"?`)) return;
+      const response = await fetch(`/api/admin/hapus/${btn.dataset.id}`, { method: "DELETE" });
+      const result = await response.json();
+      if (response.ok) location.reload(); else alert(result.pesan || "Gagal menghapus destinasi.");
+    }));
+
+    let editingEventId = null;
+    function resetEventForm() {
+      editingEventId = null; $("form-event").reset(); $("event-id").value = ""; $("event-status").value = "published";
+      $("event-form-title").innerHTML = '<i class="fa-solid fa-calendar-plus mr-2 text-violet-600"></i>Tambah Event';
+      $("event-form-subtitle").textContent = "Event berstatus Terbit akan tampil pada Kalender Event pengguna.";
+      $("event-submit").innerHTML = '<i class="fa-solid fa-calendar-check mr-2"></i>Simpan Event';
+      $("event-submit").className = "w-full rounded-xl bg-violet-600 py-3 text-sm font-extrabold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700";
+      $("event-cancel").classList.add("hidden"); $("event-alert").classList.add("hidden"); $("form-event-container").classList.remove("ring-2", "ring-amber-300");
+    }
+    $("event-cancel").addEventListener("click", resetEventForm);
+    document.querySelectorAll(".btn-edit-event").forEach((btn) => btn.addEventListener("click", () => {
+      const ev = JSON.parse(btn.dataset.event); editingEventId = ev.id;
+      $("event-id").value = ev.id; $("event-judul").value = ev.judul || ""; $("event-tanggal-mulai").value = ev.tanggal_mulai || ""; $("event-tanggal-selesai").value = ev.tanggal_selesai || ""; $("event-waktu-mulai").value = ev.waktu_mulai || ""; $("event-waktu-selesai").value = ev.waktu_selesai || ""; $("event-lokasi").value = ev.lokasi || ""; $("event-lat").value = ev.lat ?? ""; $("event-lng").value = ev.lng ?? ""; $("event-kategori").value = ev.kategori || "Lainnya"; $("event-deskripsi").value = ev.deskripsi || ""; $("event-link").value = ev.link_informasi || ""; $("event-gambar").value = ev.gambar || ""; $("event-status").value = ev.status || "published";
+      $("event-form-title").innerHTML = '<i class="fa-solid fa-pen-to-square mr-2 text-amber-500"></i>Edit Event'; $("event-form-subtitle").textContent = "Perbarui informasi event yang dipilih.";
+      $("event-submit").innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-2"></i>Perbarui Event'; $("event-submit").className = "w-full rounded-xl bg-amber-500 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-amber-600"; $("event-cancel").classList.remove("hidden"); $("form-event-container").classList.add("ring-2", "ring-amber-300");
+      setTab("event"); window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+
+    $("form-event").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if ($("event-tanggal-selesai").value && $("event-tanggal-selesai").value < $("event-tanggal-mulai").value) { showAlert("event-alert", "Tanggal selesai tidak boleh lebih awal dari tanggal mulai.", false); return; }
+      const btn = $("event-submit"), original = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Menyimpan...';
+      const fd = new FormData();
+      [["judul","event-judul"],["tanggal_mulai","event-tanggal-mulai"],["tanggal_selesai","event-tanggal-selesai"],["waktu_mulai","event-waktu-mulai"],["waktu_selesai","event-waktu-selesai"],["lokasi","event-lokasi"],["lat","event-lat"],["lng","event-lng"],["kategori","event-kategori"],["deskripsi","event-deskripsi"],["link_informasi","event-link"],["gambar_url","event-gambar"],["status","event-status"]].forEach(([key,id]) => fd.append(key,$(id).value));
+      if ($("event-file").files[0]) fd.append("gambar_file", $("event-file").files[0]);
+      try {
+        const response = await fetch(editingEventId ? `/api/admin/events/${editingEventId}` : "/api/admin/events", { method: editingEventId ? "PUT" : "POST", body: fd });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.pesan || "Gagal menyimpan event.");
+        showAlert("event-alert", result.pesan, true); setTimeout(() => location.reload(), 800);
+      } catch (error) { showAlert("event-alert", error.message, false); btn.disabled = false; btn.innerHTML = original; }
+    });
+
+    document.querySelectorAll(".btn-delete-event").forEach((btn) => btn.addEventListener("click", async () => {
+      if (!confirm(`Hapus event "${btn.dataset.name}"?`)) return;
+      const response = await fetch(`/api/admin/events/${btn.dataset.id}`, { method: "DELETE" });
+      const result = await response.json();
+      if (response.ok) location.reload(); else alert(result.pesan || "Gagal menghapus event.");
+    }));
+  </script>
+</body>
+</html>

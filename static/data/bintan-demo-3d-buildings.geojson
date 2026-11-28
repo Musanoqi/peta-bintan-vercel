@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "name": "bintan-demo-3d-buildings",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Resort Bintan",
+        "category": "hotel",
+        "height": 60,
+        "base": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [104.44865, 1.06975],
+          [104.44915, 1.06975],
+          [104.44915, 1.07025],
+          [104.44865, 1.07025],
+          [104.44865, 1.06975]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Landmark Bintan",
+        "category": "landmark",
+        "height": 42,
+        "base": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [104.44930, 1.07005],
+          [104.44975, 1.07005],
+          [104.44975, 1.07048],
+          [104.44930, 1.07048],
+          [104.44930, 1.07005]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo Fasilitas Publik",
+        "category": "public",
+        "height": 28,
+        "base": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [104.44895, 1.07055],
+          [104.44935, 1.07055],
+          [104.44935, 1.07092],
+          [104.44895, 1.07092],
+          [104.44895, 1.07055]
+        ]]
+      }
+    }
+  ]
+}
