@@ -686,8 +686,7 @@ async function fetchDestinasi() {
   let apiUrl = "/api/search";
   if (
     window.location.href.startsWith("blob:") ||
-    window.location.protocol === "file:" ||
-    (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost")
+    window.location.protocol === "file:"
   ) {
     apiUrl = "http://127.0.0.1:5000/api/search";
   }
@@ -1829,7 +1828,6 @@ function createNongsaGLBLayer(category, config, modelConfig, modelIndex = 0) {
         trialGLBModelPending[modelConfig.url].push({ onSuccess: applyLoadedModel, onError: handleLoadError });
 
         if (trialGLBModelPending[modelConfig.url].length === 1) {
-          const loader = new THREE.GLTFLoader();
           loader.load(
             modelConfig.url,
             (gltf) => {
